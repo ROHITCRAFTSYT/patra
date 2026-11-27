@@ -1,6 +1,6 @@
 from datetime import date
 
-from patra import pipeline
+from patra import pipeline, schema
 
 EB_TEXT = (
     "KAVERI POWER DISTRIBUTION LTD (SAMPLE). Disconnection notice. Consumer No: 04-213-7781. Name: S. Lakshmi. "
@@ -117,9 +117,25 @@ def test_reply_adds_confirmed_values_the_letter_forgot():
     assert out["new_fields"][0]["source"] == "you"
 
 
-def test_no_letter_when_not_needed():
-    out = pipeline.shape_reply({"reply_needed": False, "letter_en": "x", "letter_local": "y"}, _fields(), "en")
+def test_no_letter_when_model_wrote_none():
+    out = pipeline.shape_reply({"reply_needed": False, "letter_en": "", "letter_local": "  "}, _fields(), "en")
+    assert out["reply_needed"] is False
     assert out["letter_en"] == "" and out["letter_local"] == "" and out["refs_added"] == []
+
+
+def test_a_drafted_letter_is_offered_even_if_the_flag_says_no():
+    model = {"reply_needed": False, "letter_en": "Dear Sir, I have paid my bill.", "letter_local": "ஐயா, கட்டிவிட்டேன்."}
+    fields = [{**f, "status": "confirmed"} for f in _fields()]
+    out = pipeline.shape_reply(model, fields, "en")
+    assert out["reply_needed"] is True
+    assert out["letter_local"] == "ஐயா, கட்டிவிட்டேன்."
+    assert out["refs_added"]  # confirmed values are still enforced on the offered letter
+
+
+def test_reply_prompt_offers_a_letter_by_default():
+    prompt = schema.reply_system("Tamil", "2026-11-27")
+    assert "reply_needed: true by default" in prompt
+    assert "just paying" not in prompt
 
 
 def test_reply_to_a_scam_never_calls_the_model(monkeypatch):

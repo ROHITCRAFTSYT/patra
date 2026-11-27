@@ -248,16 +248,23 @@ def _letter_with_refs(letter: str, fields: list[dict]) -> tuple[str, list[str]]:
 
 
 def shape_reply(model: dict, fields: list[dict], lang_code: str) -> dict:
-    """Pure: check the drafted letter against the confirmed values."""
-    letter_en, added = _letter_with_refs(str(model.get("letter_en") or ""), fields) if model.get("reply_needed") else ("", [])
+    """Pure: check the drafted letter against the confirmed values.
+
+    A letter is offered whenever one was drafted, whatever the model's flag says: the flag
+    alone used to hide good letters (a person saying they had paid got no payment letter).
+    """
+    raw_en = str(model.get("letter_en") or "").strip()
+    raw_local = str(model.get("letter_local") or "").strip()
+    has_letter = bool(raw_en or raw_local)
+    letter_en, added = _letter_with_refs(raw_en, fields) if raw_en else ("", [])
     return {
         "understood_local": str(model.get("understood_local") or "").strip(),
         "intent_en": str(model.get("intent_en") or "").strip(),
-        "reply_needed": bool(model.get("reply_needed")),
+        "reply_needed": has_letter,
         "to_en": str(model.get("to_en") or "").strip(),
         "subject_en": str(model.get("subject_en") or "").strip(),
         "letter_en": letter_en,
-        "letter_local": str(model.get("letter_local") or "").strip() if model.get("reply_needed") else "",
+        "letter_local": raw_local,
         "refs_added": added,
         "new_fields": _fields(model.get("new_fields") or [], lang_code, None, "you"),
         "missing_local": [str(m) for m in (model.get("missing_local") or [])[:4] if str(m).strip()],

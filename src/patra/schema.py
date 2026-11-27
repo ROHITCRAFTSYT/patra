@@ -135,8 +135,10 @@ def reply_system(lang_name: str, today: str) -> str:
 with English. Today is {today}. You get what the paper says, the values they have confirmed, and their words.
 
 - understood_local: one or two sentences in {lang_name} saying back what you understood they want.
-- reply_needed: false if the right step is not a letter (for example just paying, or a scam they must ignore).
-- If a letter helps: write a short, polite, formal letter in English (letter_en) to the sender, and the same
+- reply_needed: true by default. Always offer a letter to the sender: even when they only mean to pay or have
+  paid, a written record helps (a payment proof, a request not to disconnect, a request for time).
+  Set it false only if the person clearly says they do not want a letter; then leave both letters "".
+- Write a short, polite, formal letter in English (letter_en) to the sender, and the same
   letter in {lang_name} (letter_local). Quote every confirmed value exactly as given, character for character.
   Use [YOUR NAME], [YOUR ADDRESS], [YOUR PHONE] where you lack the person's details. Never invent facts,
   dates or numbers; ask instead.
