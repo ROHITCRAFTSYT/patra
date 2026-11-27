@@ -2,6 +2,8 @@
 
 **Show me the paper. I'll read it out to you.**
 
+**Live:** [patra-gilt.vercel.app](https://patra-gilt.vercel.app) (try a sample paper, or point your phone camera at one)
+
 Patra is a voice-first assistant for the official papers that land on Indian doorsteps: electricity
 disconnection notices, bank letters, court and police notices, hospital discharge summaries, school
 circulars. Point the phone camera at the paper and Patra:

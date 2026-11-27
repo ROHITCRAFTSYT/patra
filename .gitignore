@@ -9,3 +9,4 @@ dist/
 !.env.example
 submission/private/
 .coverage
+.vercel
