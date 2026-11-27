@@ -58,6 +58,20 @@ def test_read_without_key_is_503(client, monkeypatch):
     assert client.post("/api/read", json={"image": PNG, "mime": "image/png"}).status_code == 503
 
 
+def test_main_screen_works_without_a_key(client, monkeypatch):
+    monkeypatch.setattr(gemini, "available", lambda: False)
+    assert client.get("/").status_code == 200
+    assert client.get("/api/config").json()["model_ready"] is False
+    assert client.get("/healthz").json() == {"ok": True, "version": server.__version__, "gemini": False}
+    html = (server.WEB / "index.html").read_text(encoding="utf-8")
+    assert 'id="keyNote"' in html and 'data-t="keyNotSet"' in html
+
+
+def test_docker_compose_publishes_the_app_port():
+    compose = (server.HERE.parents[1] / "docker-compose.yml").read_text(encoding="utf-8")
+    assert '"8091:8091"' in compose and "required: false" in compose
+
+
 def test_model_failure_is_a_friendly_502(client, monkeypatch):
     def fail(*a, **k):
         raise gemini.GeminiError("boom")

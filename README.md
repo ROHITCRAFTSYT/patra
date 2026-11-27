@@ -59,6 +59,18 @@ sent to the model to be read, then forgotten, and logs hold no content.
 
 ## Run it
 
+With Docker (one command, no key needed to start):
+
+```bash
+docker compose up --build          # then open http://localhost:8091
+```
+
+Without a key the main screen, language picker and sample papers all load, and the app shows
+**"Key not set"**. To read papers and hear Patra speak, copy `.env.example` to `.env`, set
+`GEMINI_API_KEY`, and run `docker compose up` again.
+
+Without Docker:
+
 ```bash
 cp .env.example .env.local        # add GEMINI_API_KEY
 python -m uv sync

@@ -1,0 +1,15 @@
+# Start Patra with one command:  docker compose up --build
+# Then open http://localhost:8091
+# It starts without any key. To read papers, copy .env.example to .env and set GEMINI_API_KEY.
+services:
+  patra:
+    build: .
+    ports:
+      - "8091:8091"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8091"
+    restart: unless-stopped

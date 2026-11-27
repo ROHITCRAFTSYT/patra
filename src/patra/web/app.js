@@ -10,6 +10,7 @@ const STRINGS = {
     fromGallery: "or choose a photo from the gallery",
     trySample: "Or try a sample paper",
     samplesFictional: "Sample papers are made up. They are not from real offices or people.",
+    keyNotSet: "Key not set: reading papers needs GEMINI_API_KEY. Copy .env.example to .env, add the key, and restart Patra.",
     listenAgain: "Listen again",
     call1930: "Call 1930, the cyber fraud helpline",
     reportOnline: "Report it at cybercrime.gov.in",
@@ -763,6 +764,7 @@ async function init() {
   renderLanguages();
   renderSamples();
   applyStrings();
+  $("keyNote").hidden = state.config.model_ready !== false;
 
   $("photo").addEventListener("change", (e) => readFile(e.target.files[0]));
   $("gallery").addEventListener("change", (e) => readFile(e.target.files[0]));
