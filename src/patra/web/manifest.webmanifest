@@ -1,0 +1,10 @@
+{
+  "name": "Patra",
+  "short_name": "Patra",
+  "description": "Show me the paper. I'll read it out to you.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#d9e6f1",
+  "theme_color": "#1f3a5f",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

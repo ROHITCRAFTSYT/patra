@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Patra · show me the paper, I'll read it out</title>
+<meta name="description" content="Point your phone at any official paper. Patra explains it in your language, warns you if it is a fraud, checks every number with you, and writes your reply. All by voice.">
+<meta name="theme-color" content="#1f3a5f">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/app.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="paper-grain" aria-hidden="true"></div>
+
+<header class="mast">
+  <div class="brand">
+    <svg class="postmark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><circle cx="32" cy="32" r="21"/><path d="M6 24h52M6 40h52"/></svg>
+    <div>
+      <h1>Patra</h1>
+      <p class="tag" data-t="tagline"></p>
+    </div>
+  </div>
+  <nav class="langs" aria-label="Language" id="langs"></nav>
+</header>
+
+<main id="main">
+  <!-- 1. Show the paper -->
+  <section class="stage" id="stageShow" aria-labelledby="showTitle">
+    <h2 id="showTitle" class="ask" data-t="showTitle"></h2>
+    <label class="bigbtn camera" for="photo">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16h7l3-5h12l3 5h7v22H8z"/><circle cx="24" cy="26" r="7"/></svg>
+      <span data-t="takePhoto"></span>
+    </label>
+    <input type="file" id="photo" accept="image/*" capture="environment" class="sr">
+    <label class="linkbtn" for="gallery" data-t="fromGallery"></label>
+    <input type="file" id="gallery" accept="image/*" class="sr">
+
+    <div class="samples">
+      <p class="samples-h" data-t="trySample"></p>
+      <div class="sample-row" id="samples"></div>
+      <p class="fine" data-t="samplesFictional"></p>
+    </div>
+  </section>
+
+  <!-- busy -->
+  <section class="stage busy" id="stageBusy" hidden aria-live="polite">
+    <div class="envelope" aria-hidden="true"><span></span></div>
+    <p class="ask" id="busyText"></p>
+  </section>
+
+  <!-- 2. What it says -->
+  <section class="stage" id="stageRead" hidden>
+    <article class="letter" id="letter">
+      <div class="stamp" id="stamp" hidden></div>
+      <p class="doc-kind" id="docKind"></p>
+      <p class="sender" id="sender"></p>
+      <div class="say">
+        <button class="speaker" id="replay" type="button"><span class="sr" data-t="listenAgain"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16 8c1.5 1 1.5 7 0 8M19 5c3 2.5 3 11.5 0 14"/></svg></button>
+        <p class="summary" id="summary"></p>
+      </div>
+
+      <div class="scam-box" id="scamBox" hidden>
+        <ul id="scamReasons"></ul>
+        <a class="bigbtn call" id="callHelpline" href="tel:1930"><span data-t="call1930"></span></a>
+        <a class="linkbtn" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" data-t="reportOnline"></a>
+      </div>
+
+      <div class="due" id="due" hidden>
+        <span class="due-n" id="dueDays"></span>
+        <span class="due-l" id="dueLabel"></span>
+      </div>
+      <p class="consequence" id="consequence"></p>
+
+      <h3 data-t="whatToDo" id="actionsH"></h3>
+      <ol class="actions" id="actions"></ol>
+
+      <div class="unclear" id="unclear" hidden></div>
+    </article>
+
+    <section class="checks" id="checks" aria-labelledby="checksH">
+      <h3 id="checksH" data-t="checkNumbers"></h3>
+      <p class="fine" data-t="checkWhy"></p>
+      <ul class="fields" id="fields"></ul>
+    </section>
+
+    <section class="replybox" id="replyBox" aria-labelledby="replyH">
+      <h3 id="replyH" data-t="replyTitle"></h3>
+      <p class="fine" data-t="replyHint"></p>
+      <button class="bigbtn mic" id="micReply" type="button" aria-pressed="false">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="18" y="6" width="12" height="22" rx="6"/><path d="M11 22c0 7 6 12 13 12s13-5 13-12M24 34v8M17 42h14"/></svg>
+        <span data-t="tapToSpeak"></span>
+      </button>
+      <div class="level" id="level" hidden><i></i></div>
+      <label class="sr" for="utterance" data-t="youSaid"></label>
+      <textarea id="utterance" rows="3" hidden></textarea>
+      <button class="primary" id="writeLetter" type="button" hidden data-t="writeLetter"></button>
+
+      <div class="draft" id="draft" hidden>
+        <p class="understood" id="understood"></p>
+        <ul class="missing" id="missing"></ul>
+        <div class="tabs" role="tablist">
+          <button role="tab" id="tabLocal" aria-selected="true" type="button"></button>
+          <button role="tab" id="tabEn" aria-selected="false" type="button">English</button>
+        </div>
+        <pre class="draft-text" id="draftText"></pre>
+        <p class="fine refs" id="refsAdded" hidden></p>
+        <p class="next" id="nextStep"></p>
+        <div class="share">
+          <button type="button" id="copyLetter" data-t="copy"></button>
+          <a id="waShare" target="_blank" rel="noopener noreferrer" data-t="sendFamily"></a>
+          <button type="button" id="downloadLetter" data-t="download"></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="after">
+      <button type="button" class="linkbtn" id="remind" hidden data-t="remindMe"></button>
+      <button type="button" class="linkbtn" id="again" data-t="anotherPaper"></button>
+    </div>
+  </section>
+
+  <p class="toast" id="toast" role="status" hidden></p>
+</main>
+
+<footer class="foot">
+  <p data-t="privacy"></p>
+  <p class="fine" data-t="builtBy"></p>
+</footer>
+</body>
+</html>
