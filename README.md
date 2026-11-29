@@ -237,8 +237,8 @@ patra/
 
 ## Built by voice
 
-Patra is built by voice with [Wispr Flow](https://wisprflow.ai): the builder dictates the prompts to
-an AI coding assistant, the review notes and the commit messages. Wispr Flow has no public API, so it
+Patra is voice first for the people who use it, and [Wispr Flow](https://wisprflow.ai) is the dictation
+tool on the building side: our Round 1 idea was spoken into Flow, not typed. Wispr Flow has no public API, so it
 is the building tool, not part of the app; in Patra, listening and speaking use Gemini.
 <!-- TODO before submitting: add the Wispr Insights usage card (words dictated) and a short clip of Flow in use. -->
 
