@@ -161,7 +161,11 @@ tts_cache = LruCache()
 
 
 def speak(text: str, lang_name: str) -> tuple[bytes, str]:
-    """Spoken audio for `text`. Returns (bytes, mime type)."""
+    """Spoken audio for `text`. Returns (bytes, mime type).
+
+    The TTS models read the text field as a verbatim transcript and detect the language
+    themselves, so it carries only the words to say: any instruction in it gets spoken aloud.
+    """
     key = (lang_name, text)
     cached = tts_cache.get(key)
     if cached:
@@ -169,12 +173,7 @@ def speak(text: str, lang_name: str) -> tuple[bytes, str]:
 
     def body(model: str) -> dict:
         return {
-            "contents": [
-                {
-                    "role": "user",
-                    "parts": [{"text": f"Read this aloud in {lang_name}, slowly, warmly and clearly, like a helpful relative:\n{text}"}],
-                }
-            ],
+            "contents": [{"role": "user", "parts": [{"text": text}]}],
             "generationConfig": {
                 "responseModalities": ["AUDIO"],
                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": TTS_VOICE}}},

@@ -62,3 +62,18 @@ def test_speak_caches(monkeypatch):
     second = gemini.speak("hello", "English")
     assert first == second and first[1] == "audio/wav" and first[0][:4] == b"RIFF"
     assert len(calls) == 1
+
+
+def test_speak_sends_only_the_words_to_say(monkeypatch):
+    # Gemini 3.8 TTS reads the text field verbatim, so any instruction in it is spoken aloud.
+    gemini.tts_cache = gemini.LruCache()
+    payload = {"candidates": [{"content": {"parts": [{"inlineData": {"mimeType": "audio/wav", "data": "AAAA"}}]}}]}
+    sent = []
+
+    def fake_post(url, headers, json, timeout):
+        sent.append(json)
+        return FakeResponse(200, payload)
+
+    monkeypatch.setattr(gemini.httpx, "post", fake_post)
+    gemini.speak("நுகர்வோர் எண்: பூஜ்யம் நான்கு", "Tamil")
+    assert sent[0]["contents"][0]["parts"] == [{"text": "நுகர்வோர் எண்: பூஜ்யம் நான்கு"}]
